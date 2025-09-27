@@ -1,0 +1,2921 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LUXURY CARS - Votre partenaire automobile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/8.4.5/swiper-bundle.min.css"/>
+  <style>
+    :root {
+      --accent: #8a1715;
+      --secondary: #2c3e50;
+      --nav-height: 72px;
+      --white-rgba: rgba(255, 255, 255, 0.95);
+      --text-dark: #2c3e50;
+      --text-light: #7f8c8d;
+      --gold: #e9c619;
+      --white: #ffffff;
+      --black: #000000;
+      --light-gray: #f8f9fa;
+      --border-gray: #e0e0e0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      text-decoration: none !important;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-dark);
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+      /* Personnalisation de la barre de défilement */
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--light-gray);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(to bottom, #8a1715, #8a1715);
+      border-radius: 10px;
+      border: 2px solid transparent;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(to bottom, #8a1715,#8a1715);
+    }
+
+    /* Pour Firefox */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color:#8a1715 transparent;
+    }
+
+    /* Animation fluide pour le défilement */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Style pour les éléments avec défilement interne */
+    .scroll-container {
+      scrollbar-width: thin;
+      scrollbar-color: #8a1715 transparent;
+    }
+
+    .scroll-container::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .scroll-container::-webkit-scrollbar-track {
+      background: var(--light-gray);
+      border-radius: 4px;
+    }
+
+    .scroll-container::-webkit-scrollbar-thumb {
+      background: #8a1715;
+      border-radius: 4px;
+    }
+
+    .scroll-container::-webkit-scrollbar-thumb:hover {
+      background: #8a1715;
+    }
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      gap: 16px;
+      background: transparent;
+      color: var(--white);
+      z-index: 1200;
+      transition: all 0.3s ease;
+    }
+    .navbar.at-top {
+      background: transparent;
+      color: var(--white);
+    }
+    .navbar.scrolled {
+      background: var(--white);
+      color: var(--black);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    .navbar.scrolled .nav-left a {
+      color: var(--text-dark);
+    }
+    .navbar.scrolled .nav-left a:hover {
+      color: var(--gold);
+    }
+    .navbar.hidden {
+      transform: translateY(-100%);
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-left a {
+      color: inherit;
+      text-decoration: none !important;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 6px;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      justify-content: space-between;
+    }
+    .brand-logo {
+      width: 80px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      order: 1;
+    }
+    
+    #logo-img {
+      height: 60px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
+    }
+    .hamburger {
+      display: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      background: rgba(255, 255, 255, 0.9);
+      flex-shrink: 0;
+      position: relative;
+      order: 2;
+      padding: 0;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #8a1715;
+      border-radius: 2px;
+      position: absolute;
+      transition: all 0.3s;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .hamburger span::before,
+    .hamburger span::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 2px;
+      background: #8a1715;
+      border-radius: 2px;
+      transition: all 0.3s;
+      left: 0;
+    }
+    .hamburger span::before {
+      top: -8px;
+    }
+    .hamburger span::after {
+      top: 8px;
+    }
+    .hamburger.open span {
+      background: transparent;
+    }
+    .hamburger.open span::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+    .hamburger.open span::after {
+      top: 0;
+      transform: rotate(-45deg);
+    }
+    /* ===== MEGA MENU DESKTOP ===== */
+    .mega-menu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: var(--nav-height);
+      background: white;
+      box-shadow: 0 10px 30px rgba(12, 18, 24, 0.08);
+      z-index: 1100;
+      display: none;
+      padding: 20px 0;
+    }
+    .mega-menu-content {
+      display: flex;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      gap: 30px;
+    }
+    .mega-menu-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 200px;
+      padding: 0 20px;
+      border-right: 1px solid var(--border-gray);
+    }
+    .mega-menu-sidebar a {
+      display: block;
+      padding: 10px 0;
+      color: var(--text-dark);
+      text-decoration: none !important;
+      font-weight: 600;
+      transition: all 0.3s;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    }
+    .mega-menu-sidebar a:hover, .mega-menu-sidebar a.active {
+      color: var(--gold);
+    }
+    .mega-menu-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .mega-card {
+      text-decoration: none !important;
+      color: inherit;
+    }
+    .mega-card-image {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .mega-card-title {
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: color 0.3s;
+    }
+    .mega-card:hover .mega-card-title {
+      color: var(--gold);
+    }
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      display: none;
+      background: #fff;
+      border-top: 1px solid rgba(0, 0, 0, 0.04);
+      box-shadow: 0 10px 30px rgba(12, 18, 24, 0.08);
+      z-index: 1100;
+      padding: 18px 0;
+      max-height: calc(100vh - var(--nav-height));
+      overflow-y: auto;
+      flex-direction: column;
+    }
+    .mobile-menu.open {
+      display: flex;
+    }
+    .mobile-menu a {
+      display: block;
+      padding: 12px 28px;
+      color: var(--text-dark);
+      text-decoration: none !important;
+      font-weight: 600;
+      transition: all 0.3s;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    }
+    .mobile-menu a:hover {
+      color: var(--gold);
+      background: rgba(0, 0, 0, 0.02);
+    }
+    /* ===== MOBILE MEGA MENU ===== */
+    .mobile-mega-menu {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      display: none;
+      background: #fff;
+      border-top: 1px solid rgba(0, 0, 0, 0.04);
+      box-shadow: 0 10px 30px rgba(12, 18, 24, 0.08);
+      z-index: 1100;
+      padding: 18px 0;
+      max-height: calc(100vh - var(--nav-height));
+      overflow-y: auto;
+    }
+    .mobile-mega-menu.open {
+      display: block;
+    }
+    .mobile-mega-header {
+      display: flex;
+      align-items: center;
+      padding: 0 28px 12px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      margin-bottom: 12px;
+    }
+    .back-button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      margin-right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .back-icon {
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 16px;
+    }
+    .mobile-mega-title {
+      font-weight: 600;
+      color: var(--text-dark);
+      font-size: 18px;
+    }
+    .mobile-mega-sidebar {
+      padding: 0 28px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      margin-bottom: 12px;
+    }
+    .mobile-mega-sidebar a {
+      display: block;
+      padding: 10px 0;
+      color: var(--text-dark);
+      text-decoration: none !important;
+      font-weight: 600;
+      transition: all 0.3s;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    }
+    .mobile-mega-sidebar a:hover, .mobile-mega-sidebar a.active {
+      color: var(--gold);
+    }
+    .mobile-mega-content {
+      padding: 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mobile-card {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-dark);
+      font-weight: 600;
+      text-decoration: none !important;
+    }
+    .mobile-card:hover {
+      color: var(--gold);
+    }
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: block;
+      overflow: hidden;
+      margin-top: 0;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    video.slide-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    video.slide-video.active {
+      opacity: 1;
+      z-index: 1;
+    }
+    .hero-overlay {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      z-index: 2;
+      color: #fff;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+    }
+    .hero-content {
+      margin-bottom: 30px;
+    }
+    .hero-logo-img {
+      height: 80px;
+      margin: 0 auto 20px;
+      display: block;
+      filter: drop-shadow(0 0 10px rgba(233, 198, 25, 0.8));
+    }
+    .hero-overlay h2 {
+      font-size: 42px;
+      margin: 0 0 12px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .hero-overlay p {
+      font-size: 18px;
+      margin: 0 0 24px;
+      opacity: 0.9;
+    }
+    .hero-overlay .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: none !important;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: #8a1715;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #8a1715;
+      transform: translateY(-2px);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+    .btn-ghost:hover {
+      background: rgba(233, 198, 25, 0.1);
+    }
+    .dots {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 3;
+    }
+    .dot {
+      width: 30px;
+      height: 3px;
+      background-color: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .dot.active {
+      background-color: var(--gold);
+      width: 40px;
+    }
+    /* ===== SECTIONS GÉNÉRALES ===== */
+    .section {
+      padding: 80px 0;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .section-title {
+      font-size: 36px;
+      font-weight: 800;
+      margin: 0 0 16px;
+      color: var(--text-dark);
+    }
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--text-light);
+      margin: 0;
+    }
+
+    /*======= VEHICULES RECENTS =======*/
+      /* Styles pour la section véhicules récents */
+  #recent-vehicles {
+    background-color: white;
+    padding: 80px 0;
+  }
+  
+  .vehicles-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+  }
+  
+  .vehicle-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+  }
+  
+  .vehicle-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  }
+  
+  .vehicle-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+  }
+  
+  .vehicle-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  
+  .vehicle-card:hover .vehicle-image img {
+    transform: scale(1.05);
+  }
+  
+  .vehicle-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #8a1715;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  .vehicle-details {
+    padding: 20px;
+  }
+  
+  .vehicle-price {
+    color: #8a1715;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  
+  .vehicle-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+  
+  .vehicle-location {
+    color: var(--text-light);
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  
+  .vehicle-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .spec-tag {
+    background: var(--light-gray);
+    color: var(--text-dark);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  /* Styles Swiper */
+  .recent-vehicles-swiper {
+    padding: 10px 0 40px;
+  }
+  
+  .swiper-button-next, .swiper-button-prev {
+    color: #8a1715;
+    background: var(--white);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .swiper-button-next:after, .swiper-button-prev:after {
+    font-size: 18px;
+    font-weight: bold;
+  }
+  
+  .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    background: var(--text-light);
+    opacity: 0.5;
+  }
+  
+  .swiper-pagination-bullet-active {
+    background: #8a1715;
+    opacity: 1;
+  }
+  
+  /* Responsive */
+  @media (max-width: 992px) {
+    .vehicle-card {
+      margin: 0 10px;
+    }
+    
+    .swiper-button-next, .swiper-button-prev {
+      display: none;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    #recent-vehicles {
+      padding: 60px 0;
+    }
+    
+    .vehicle-image {
+      height: 180px;
+    }
+    
+    .vehicle-details {
+      padding: 16px;
+    }
+    
+    .vehicle-price {
+      font-size: 16px;
+    }
+    
+    .vehicle-name {
+      font-size: 15px;
+    }
+  }
+
+  .voiture-nexts {
+    height: 80vh;
+    width: 100%;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('./img/jetour.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .voiture-nexts-overlay {
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+    max-width: 800px;
+    z-index: 2;
+  }
+  
+  .voiture-nexts-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.6);
+    animation: fadeInDown 1s ease-out;
+    color: #e9c619;
+  }
+  
+  .voiture-nexts-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 45px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    animation: fadeInUp 1s ease-out 0.3s forwards;
+    opacity: 0;
+    font-weight: 500;
+  }
+  
+  .voiture-nexts-button {
+    display: inline-block;
+    padding: 18px 45px;
+    background-color: #9e1b19;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    animation: fadeInUp 1s ease-out 0.6s forwards;
+    opacity: 0;
+    border: 2px solid transparent;
+    font-size: 1.1rem;
+  }
+  
+  .voiture-nexts-button:hover {
+    background-color: transparent;
+    border-color: #e9c619;
+    color: #e9c619;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .categories-section {
+    padding: 80px 0;
+    background-color: #f8f9fa;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  .categories-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 50px;
+    color: #2c3e50;
+    position: relative;
+  }
+  
+  .categories-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: #9e1b19;
+    border-radius: 2px;
+  }
+  
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+  }
+  
+  .category-card {
+    position: relative;
+    height: 300px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease;
+    display: block;
+  }
+  
+  .category-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  }
+  
+  .category-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+  }
+  
+  .category-card:hover .category-image {
+    transform: scale(1.1);
+  }
+  
+  .category-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    transition: all 0.3s ease;
+  }
+  
+  .category-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  
+  .category-arrow {
+    font-size: 1.8rem;
+    transform: translateX(0);
+    transition: transform 0.3s ease;
+  }
+  
+  .category-card:hover .category-arrow {
+    transform: translateX(5px);
+  }
+
+
+
+  .video-section-centered {
+    padding: 2px 4px; /* 2px en haut/bas, 4px à gauche/droite */
+    top: 0;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+
+  .video-container {
+    position: relative;
+    width: 80%;
+    height: 100%;
+    max-width: 900px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0px 0px rgba(0, 0, 0, 0.2);
+  }
+
+  .custom-video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 15px;
+    object-fit: cover;
+  }
+
+  /* (Le reste du CSS et du JavaScript reste inchangé) */
+  .video-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(5px);
+  }
+
+  .video-container:hover .video-controls {
+    opacity: 1;
+  }
+
+  .control-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: all 0.2s ease;
+    color: white;
+  }
+
+  .control-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+  }
+
+  .control-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .pause-icon {
+    display: none;
+  }
+
+  .playing .play-icon {
+    display: none;
+  }
+
+  .playing .pause-icon {
+    display: block;
+  }
+
+  .volume-mute-icon {
+    display: none;
+  }
+
+  .muted .volume-high-icon {
+    display: none;
+  }
+
+  .muted .volume-mute-icon {
+    display: block;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+    margin-right: 15px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .progress {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: #e9c619;
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .volume-control {
+    width: 80px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    margin-right: 10px;
+  }
+
+  .volume:hover + .volume-control,
+  .volume-control:hover {
+    opacity: 1;
+  }
+
+  .volume-slider {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.3);
+    outline: none;
+    -webkit-appearance: none;
+  }
+
+  .volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e9c619;
+    cursor: pointer;
+  }
+
+  .volume-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e9c619;
+    cursor: pointer;
+    border: none;
+  }
+
+  
+  /* Responsive */
+  @media (max-width: 992px) {
+    .categories-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .categories-title {
+      font-size: 2rem;
+    }
+    
+    .categories-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    
+    .category-card {
+      height: 250px;
+    }
+  }
+  
+  /* Animations */
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Responsive */
+  @media (max-width: 1200px) {
+    .voiture-nexts-title {
+      font-size: 3.5rem;
+    }
+  }
+  
+  @media (max-width: 992px) {
+    .voiture-nexts-title {
+      font-size: 3rem;
+      letter-spacing: 2px;
+    }
+    
+    .voiture-nexts-subtitle {
+      font-size: 1.3rem;
+    }
+    
+    .voiture-nexts-button {
+      padding: 16px 40px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .voiture-nexts {
+      height: 70vh;
+      background-attachment: scroll;
+    }
+    
+    .voiture-nexts-title {
+      font-size: 2.5rem;
+    }
+    
+    .voiture-nexts-subtitle {
+      font-size: 1.2rem;
+      margin-bottom: 35px;
+    }
+    
+    .voiture-nexts-button {
+      padding: 15px 35px;
+      font-size: 1rem;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .voiture-nexts-title {
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+    
+    .voiture-nexts-subtitle {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+    
+    .voiture-nexts-button {
+      padding: 14px 30px;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+  }
+
+  .my-movie {
+    background-color: white;
+    padding: 80px;
+    margin: 5px;
+}
+
+.my-movie-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+}
+
+.my-movie-video-container {
+    position: relative;
+    width: 100%;
+    height: 550px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    background: #000;
+}
+
+.my-movie-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.my-movie-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.my-movie-video-container:hover .my-movie-controls {
+    opacity: 1;
+}
+
+.my-movie-control-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: all 0.2s ease;
+    color: white;
+}
+
+.my-movie-control-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.my-movie-control-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+.my-movie-pause-icon {
+    display: none;
+}
+
+.my-movie-playing .my-movie-play-icon {
+    display: none;
+}
+
+.my-movie-playing .my-movie-pause-icon {
+    display: block;
+}
+
+.my-movie-volume-mute-icon {
+    display: none;
+}
+
+.my-movie-muted .my-movie-volume-high-icon {
+    display: none;
+}
+
+.my-movie-muted .my-movie-volume-mute-icon {
+    display: block;
+}
+
+.my-movie-progress-container {
+    flex: 1;
+    margin-right: 15px;
+}
+
+.my-movie-progress-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+}
+
+.my-movie-progress {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: #e9c619;
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.2s ease;
+}
+
+.my-movie-volume-control {
+    width: 80px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    margin-right: 10px;
+}
+
+.my-movie-volume-btn:hover + .my-movie-volume-control,
+.my-movie-volume-control:hover {
+    opacity: 1;
+}
+
+.my-movie-volume-slider {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.3);
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.my-movie-volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e9c619;
+    cursor: pointer;
+}
+
+.my-movie-volume-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e9c619;
+    cursor: pointer;
+    border: none;
+}
+
+@media (max-width: 768px) {
+    .my-movie-video-container {
+        height: 300px;
+    }
+    
+    .my-movie-controls {
+        padding: 10px;
+    }
+    
+    .my-movie-control-btn {
+        width: 35px;
+        height: 35px;
+        margin-right: 10px;
+    }
+    
+    .my-movie-volume-control {
+        width: 60px;
+    }
+}
+
+    .partners-section {
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #2c3e50;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: #8a1715;
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: #7f8c8d;
+      margin-bottom: 50px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .partners-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .partners-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-bottom: 50px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .partners-row.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .partner-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 150px;
+      height: 100px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      padding: 15px;
+    }
+
+    .partner-logo:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .partner-logo img {
+      max-width: 100%;
+      max-height: 60px;
+      object-fit: contain;
+      filter: grayscale(100%);
+      transition: filter 0.3s ease;
+    }
+
+    .partner-logo:hover img {
+      filter: grayscale(0%);
+    }
+
+    .partner-name {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #2c3e50;
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .partners-row {
+        gap: 30px;
+      }
+      
+      .partner-logo {
+        width: 130px;
+        height: 90px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .partners-section {
+        padding: 60px 20px;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .partners-row {
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+      
+      .partner-logo {
+        width: 120px;
+        height: 80px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .partners-row {
+        gap: 15px;
+      }
+      
+      .partner-logo {
+        width: 100px;
+        height: 70px;
+      }
+      
+      .partner-name {
+        font-size: 0.75rem;
+      }
+    }
+
+
+.contactez-nous {
+    background: #34495e;
+    padding:  0;
+    margin: 0;
+    padding-bottom: 80px;
+}
+
+.contactez-nous-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.contactez-nous-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contactez-nous-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: #e9c619;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.contactez-nous-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.contactez-nous-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+.contact-btn {
+    padding: 18px 40px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 1.1rem;
+    border: 2px solid transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex: 0 1 auto;
+    white-space: nowrap;
+}
+
+.btn-visite {
+    background: linear-gradient(45deg, #e9c619, #ffd700);
+    color: #2c3e50;
+    box-shadow: 0 5px 15px rgba(233, 198, 25, 0.3);
+}
+
+.btn-visite:hover {
+    background: linear-gradient(45deg, #ffd700, #ffdf4d);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(233, 198, 25, 0.4);
+    border-color: #fff;
+}
+
+.btn-contact {
+    background: linear-gradient(45deg, #8a1715, #9e1b19);
+    color: white;
+    box-shadow: 0 5px 15px rgba(138, 23, 21, 0.3);
+}
+
+.btn-contact:hover {
+    background: linear-gradient(45deg, #9e1b19, #b2201d);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(138, 23, 21, 0.4);
+    border-color: #e9c619;
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contactez-nous-container {
+        padding: 60px 20px;
+    }
+    
+    .contactez-nous-title {
+        font-size: 2.5rem;
+    }
+    
+    .contactez-nous-subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+    }
+    
+    .contactez-nous-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .contact-btn {
+        padding: 16px 35px;
+        font-size: 1rem;
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .contactez-nous-title {
+        font-size: 2rem;
+    }
+    
+    .contactez-nous-subtitle {
+        font-size: 1rem;
+    }
+    
+    .contact-btn {
+        padding: 14px 30px;
+        font-size: 0.9rem;
+    }
+}
+
+.footer-section {
+    background: #34495e;
+    color: white;
+
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-column-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #e9c619;
+    position: relative;
+}
+
+.footer-column-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: #8a1715;
+    border-radius: 2px;
+}
+
+/* Colonne Logo */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.footer-logo img {
+    width: 50px;
+    height: auto;
+
+}
+
+.footer-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+/* Colonne Liens */
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.footer-links a:hover {
+    color: #e9c619;
+    padding-left: 5px;
+}
+
+/* Colonne Contact */
+.footer-contact {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-contact li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.footer-contact i {
+    color: #e9c619;
+    width: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* Colonne Newsletter */
+.footer-newsletter-text {
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 10px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.newsletter-form input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.newsletter-form input:focus {
+    outline: none;
+    border-color: #e9c619;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.newsletter-button {
+    padding: 12px 15px;
+    background: linear-gradient(45deg, #8a1715, #9e1b19);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.newsletter-button:hover {
+    background: linear-gradient(45deg, #9e1b19, #b2201d);
+    transform: translateY(-2px);
+}
+
+/* Footer bottom */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-legal {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.footer-legal a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.footer-legal a:hover {
+    color: #e9c619;
+}
+
+.footer-legal p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.footer-social {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    color: white;
+    text-decoration: none;
+}
+
+.footer-social a:hover {
+    background: #e9c619;
+    transform: translateY(-3px);
+    color: #2c3e50;
+}
+
+.footer-credit {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.footer-credit a {
+    color: #e9c619;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.footer-credit a:hover {
+    color: #ffd700;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-section {
+        padding: 40px 0 20px;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .footer-column-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .footer-logo {
+        justify-content: center;
+    }
+    
+    .footer-contact li {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .footer-legal {
+        justify-content: center;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .footer-social {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .newsletter-form {
+        flex-direction: column;
+    }
+    
+    .footer-legal {
+        gap: 10px;
+    }
+    
+    .footer-legal a {
+        display: block;
+        text-align: center;
+    }
+}
+    
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .hamburger {
+        display: flex;
+      }
+      .nav-left {
+        display: none;
+      }
+      .nav-right {
+        width: auto;
+        justify-content: flex-end;
+      }
+      .brand-logo {
+        order: 1;
+      }
+      .mega-menu {
+        display: none !important;
+      }
+      .mobile-menu {
+        display: none;
+      }
+      .mobile-menu.open {
+        display: flex;
+      }
+      .mobile-mega-menu {
+        display: none;
+      }
+      .mobile-mega-menu.open {
+        display: block;
+      }
+      .hero-overlay h2 {
+        font-size: 32px;
+      }
+      .hero-overlay p {
+        font-size: 16px;
+      }
+      .about-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .vehicles-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+    }
+    @media (max-width: 768px) {
+      .hero-overlay h2 {
+        font-size: 28px;
+      }
+      .hero-overlay p {
+        font-size: 14px;
+      }
+      .section-title {
+        font-size: 28px;
+      }
+      .vehicles-title {
+        font-size: 28px;
+      }
+    }
+    
+    
+    /* ===== ANIMATIONS ===== */
+    @keyframes slideInLeft {
+      from { transform: translateX(-50px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideInUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-left { animation: slideInLeft 0.8s ease-out forwards; opacity: 0; }
+    .animate-up { animation: slideInUp 0.8s ease-out forwards; opacity: 0; }
+    .animate-zoom { animation: zoomIn 0.8s ease-out forwards; opacity: 0; }
+    .animate-fade { animation: fadeIn 1s ease-out forwards; opacity: 0; }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar at-top" id="navbar">
+    <div class="brand-logo">
+      <a href="index.html" class="logo-link"></a>
+      <img id="logo-img" src="./img/logo.png" alt="LY Logo">
+    </div>
+    <div class="nav-right">
+      <div class="nav-left">
+        <a href="#" id="vehiculesBtn" aria-haspopup="true" aria-expanded="false">Véhicules ▾</a>
+        <a href="nouveautes.html">Nouveautés</a>
+        <a href="vedettes.html">Vedettes</a>
+        <a href="a-propos.html">À Propos</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MEGA MENU DESKTOP -->
+  <div class="mega-menu" id="megaMenu">
+    <div class="mega-menu-content">
+      <div class="mega-menu-sidebar">
+        <a href="#" data-tab="all" class="active">Tout</a>
+        <a href="#" data-tab="berlines">Berlines</a>
+        <a href="#" data-tab="suv">SUV</a>
+        <a href="#" data-tab="pickup">Pickup</a>
+        <a href="#" data-tab="camions">Camions</a>
+        <a href="#" data-tab="motos">Motos</a>
+        <a href="#" data-tab="bus">Bus</a>
+      </div>
+      <div class="mega-menu-main" id="megaMenuMain">
+        <!-- Contenu dynamique -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <nav class="mobile-menu" id="mobileMenu">
+        <a href="nouveautes.html">Nouveautés</a>
+        <a href="vedettes.html">Vedettes</a>
+        <a href="a-propos.html">À Propos</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+    <a href="#" id="mobileVehiculesBtn">Véhicules ▾</a>
+  </nav>
+
+  <!-- MOBILE MEGA MENU -->
+  <nav class="mobile-mega-menu" id="mobileMegaMenu">
+    <div class="mobile-mega-header">
+      <button class="back-button" id="backButton">
+        <div class="back-icon">←</div>
+      </button>
+      <div class="mobile-mega-title">Catégories de véhicules</div>
+    </div>
+    <div class="mobile-mega-sidebar" id="mobileMegaSidebar">
+      <a href="#" data-tab="all" class="active">Tout</a>
+      <a href="#" data-tab="berlines">Berlines</a>
+      <a href="#" data-tab="suv">SUV</a>
+      <a href="#" data-tab="pickup">Pickup</a>
+      <a href="#" data-tab="camions">Camions</a>
+      <a href="#" data-tab="motos">Motos</a>
+      <a href="#" data-tab="bus">Bus</a>
+    </div>
+    <div class="mobile-mega-content" id="mobileMegaContent">
+      <!-- Contenu dynamique -->
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="slide">
+      <video class="slide-video active" muted playsinline preload="auto" data-index="0" loop>
+        <source src="./img/toyota.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="slide">
+      <video class="slide-video" muted playsinline preload="auto" data-index="1" loop>
+        <source src="img/suzuki.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="slide">
+      <video class="slide-video" muted playsinline preload="auto" data-index="2" loop>
+        <source src="./img/kaiyi.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <img src="./img/logo.png" alt="LUXURY CARS Logo" class="hero-logo-img">
+        <h2 id="slideTitle">LUXURY CARS</h2>
+        <p id="slideDesc">Votre partenaire automobile de confiance depuis 2001</p>
+        <div class="btn-row">
+          <a href="#vehicles" class="btn btn-primary" id="learnBtn">Découvrir</a>
+          <button class="btn btn-ghost" id="nextBtn">Suivant</button>
+        </div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+  <section class="section" id="recent-vehicles">
+    <div class="section-header">
+      <h2 class="section-title">Véhicules Récents</h2>
+      <p class="section-subtitle">Découvrez nos dernières arrivées</p>
+    </div>
+  
+    <div class="vehicles-container">
+      <div class="swiper recent-vehicles-swiper">
+        <div class="swiper-wrapper">
+          <!-- Carte véhicule 1 -->
+          <div class="swiper-slide">
+            <div class="vehicle-card">
+              <div class="vehicle-image">
+                <img src="./img/cross.jpg" alt="Toyota  Corolla Cross 2023">
+                <span class="vehicle-badge">SUV</span>
+              </div>
+              <div class="vehicle-details">
+                <h3 class="vehicle-price">TOYOTA COROLLA CROSS (2023)</h3>
+                <h4 class="vehicle-name">12 000 000 F CFA</h4>
+                <p class="vehicle-location">Libreville, Gabon</p>
+                <div class="vehicle-specs">
+                  <span class="spec-tag">Manuel</span>
+                  <span class="spec-tag">Essence</span>
+                  <span class="spec-tag">5 Places</span>
+                  <span class="spec-tag">0 km</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Carte véhicule 2 -->
+          <div class="swiper-slide">
+            <div class="vehicle-card">
+              <div class="vehicle-image">
+                <img src="./img/2019_nissan_Rogue.jpg" alt="2019_nissan_Rogue">
+                <span class="vehicle-badge">SUV</span>
+              </div>
+              <div class="vehicle-details">
+                <h3 class="vehicle-price">Nissan ROGUE (2019)</h3>
+                <h4 class="vehicle-name">14 000 000 F CFA</h4>
+                <p class="vehicle-location">Libreville, Gabon</p>
+                <div class="vehicle-specs">
+                  <span class="spec-tag">Automatique</span>
+                  <span class="spec-tag">Essence</span>
+                  <span class="spec-tag">5 Places</span>
+                  <span class="spec-tag">0 km</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Carte véhicule 3 -->
+          <div class="swiper-slide">
+            <div class="vehicle-card">
+              <div class="vehicle-image">
+                <img src="./img/kaiyi-x3pro.jpg" alt="kaiyi-x3pro">
+                <span class="vehicle-badge">Berline</span>
+              </div>
+              <div class="vehicle-details">
+                <h3 class="vehicle-price">KAIYI X3 PRO</h3>
+                <h4 class="vehicle-name">8 000 000 FCFA</h4>
+                <p class="vehicle-location">Libreville, Gabon</p>
+                <div class="vehicle-specs">
+                  <span class="spec-tag">Manuel</span>
+                  <span class="spec-tag">Diesel</span>
+                  <span class="spec-tag">5 Places</span>
+                  <span class="spec-tag">0 km</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Carte véhicule 4 -->
+          <div class="swiper-slide">
+            <div class="vehicle-card">
+              <div class="vehicle-image">
+                <img src="./img/tx-prado.jpg" alt="Range Rover 2023">
+                <span class="vehicle-badge">SUV</span>
+              </div>
+              <div class="vehicle-details">
+                <h3 class="vehicle-price">TOYOTA PRADO TX (2022)</h3>
+                <h4 class="vehicle-name">20 000 000 FCFA</h4>
+                <p class="vehicle-location">Libreville, Gabon</p>
+                <div class="vehicle-specs">
+                  <span class="spec-tag">Automatique</span>
+                  <span class="spec-tag">Essence</span>
+                  <span class="spec-tag">5 Places</span>
+                  <span class="spec-tag">0 km</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Carte véhicule 5 -->
+          <div class="swiper-slide">
+            <div class="vehicle-card">
+              <div class="vehicle-image">
+                <img src="./img/gd-vitara.webp" alt="gd-vitara">
+                <span class="vehicle-badge">SUV</span>
+              </div>
+              <div class="vehicle-details">
+                <h3 class="vehicle-price">SUZUKI GRAND VITARA(2023)</h3>
+                <h4 class="vehicle-name">14 000 000 FCFA</h4>
+                <p class="vehicle-location">Libreville, Gabon</p>
+                <div class="vehicle-specs">
+                  <span class="spec-tag">Manuel</span>
+                  <span class="spec-tag">Diesel</span>
+                  <span class="spec-tag">5 Places</span>
+                  <span class="spec-tag">0 km</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Carte véhicule 6 -->
+          <div class="swiper-slide">
+            <div class="vehicle-card">
+              <div class="vehicle-image">
+                <img src="./img/ZX Auto.jpg" alt="zx">
+                <span class="vehicle-badge">PICK-UP</span>
+              </div>
+              <div class="vehicle-details">
+                <h3 class="vehicle-price">ZXAUTO TERRALORD</h3>
+                <h4 class="vehicle-name">17 000 000 FCFA</h4>
+                <p class="vehicle-location">Libreville, Gabon</p>
+                <div class="vehicle-specs">
+                  <span class="spec-tag">Manuel</span>
+                  <span class="spec-tag">Essence</span>
+                  <span class="spec-tag">2 Place</span>
+                  <span class="spec-tag">0 km</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <br>
+        <!-- Navigation -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+  <section class="voiture-nexts">
+    <div class="voiture-nexts-overlay">
+      <div class="voiture-nexts-content">
+        <h2 class="voiture-nexts-title">JETOUR X70</h2>
+        <p class="voiture-nexts-subtitle">Découvrez les véhicules de demain, aujourd'hui</p>
+        <a href="#" class="voiture-nexts-button">En savoir plus</a>
+      </div>
+    </div>
+  </section>
+  <section class="categories-section" id="categories">
+    <div class="container">
+      <h2 class="categories-title">Nos Catégories de Véhicules</h2>
+      <div class="categories-grid">
+        <!-- Berlines -->
+        <a href="berlines.html" class="category-card">
+          <div class="category-image" style="background-image: url('./img/berline.png');"></div>
+          <div class="category-overlay">
+            <h3 class="category-card-title">Berlines</h3>
+            <div class="category-arrow">→</div>
+          </div>
+        </a>
+        
+        <!-- SUV -->
+        <a href="suv.html" class="category-card">
+          <div class="category-image" style="background-image: url('./img/suv.jpg');"></div>
+          <div class="category-overlay">
+            <h3 class="category-card-title">SUV</h3>
+            <div class="category-arrow">→</div>
+          </div>
+        </a>
+        
+        <!-- 4x4 -->
+        <a href="4x4.html" class="category-card">
+          <div class="category-image" style="background-image: url('./img/4x4.png');"></div>
+          <div class="category-overlay">
+            <h3 class="category-card-title">4X4</h3>
+            <div class="category-arrow">→</div>
+          </div>
+        </a>
+        
+        <!-- Pickup -->
+        <a href="pickup.html" class="category-card">
+          <div class="category-image" style="background-image: url('./img/pickup.webp');"></div>
+          <div class="category-overlay">
+            <h3 class="category-card-title">Pickup</h3>
+            <div class="category-arrow">→</div>
+          </div>
+        </a>
+        
+        <!-- Moto -->
+        <a href="moto.html" class="category-card">
+          <div class="category-image" style="background-image: url('./img/moto.jpg');"></div>
+          <div class="category-overlay">
+            <h3 class="category-card-title">Motos</h3>
+            <div class="category-arrow">→</div>
+          </div>
+        </a>
+        
+        <!-- Camions -->
+        <a href="camions.html" class="category-card">
+          <div class="category-image" style="background-image: url('./img/camions.jpg');"></div>
+          <div class="category-overlay">
+            <h3 class="category-card-title">Camions</h3>
+            <div class="category-arrow">→</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="my-movie" id="my-movie">
+    <div class="my-movie-container">
+        <div class="my-movie-video-container">
+            <video class="my-movie-video" muted playsinline preload="auto" loop>
+                <source src="./img/Suzuki Fronx.mp4" type="video/mp4">
+                Votre navigateur ne supporte pas la lecture de vidéos.
+            </video>
+            <div class="my-movie-controls">
+                <button class="my-movie-control-btn my-movie-play-pause-btn">
+                    <svg class="my-movie-play-icon" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M8,5.14V19.14L19,12.14L8,5.14Z"/>
+                    </svg>
+                    <svg class="my-movie-pause-icon" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M14,19H18V5H14M6,19H10V5H6V19Z"/>
+                    </svg>
+                </button>
+                <div class="my-movie-progress-container">
+                    <div class="my-movie-progress-bar">
+                        <div class="my-movie-progress"></div>
+                    </div>
+                </div>
+                <button class="my-movie-control-btn my-movie-volume-btn">
+                    <svg class="my-movie-volume-high-icon" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z"/>
+                    </svg>
+                    <svg class="my-movie-volume-mute-icon" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M12,4L9.91,6.09L12,8.18M4.27,3L3,4.27L7.73,9H3V15H7L12,20V13.27L16.25,17.53C15.58,18.04 14.83,18.46 14,18.7V20.77C15.38,20.45 16.63,19.82 17.68,18.96L19.73,21L21,19.73L12,10.73M19,12C19,12.94 18.8,13.82 18.46,14.64L19.97,16.15C20.62,14.91 21,13.5 21,12C21,7.72 18,4.14 14,3.23V5.29C16.89,6.15 19,8.83 19,12M16.5,12C16.5,10.23 15.5,8.71 14,7.97V10.18L16.45,12.63C16.5,12.43 16.5,12.21 16.5,12Z"/>
+                    </svg>
+                </button>
+                <div class="my-movie-volume-control">
+                    <input type="range" class="my-movie-volume-slider" min="0" max="1" step="0.01" value="1">
+                </div>
+                <button class="my-movie-control-btn my-movie-fullscreen-btn">
+                    <svg viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M5,5H10V7H7V10H5V5M14,5H19V10H17V7H14V5M17,14H19V19H14V17H17V14M10,17V19H5V14H7V17H10Z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+ <section class="partners-section">
+    <h2 class="section-title">Nos Partenaires</h2>
+    <p class="section-subtitle">Découvrez les marques prestigieuses qui nous font confiance</p>
+    
+    <div class="partners-container">
+      <!-- Ligne 1 -->
+      <div class="partners-row" id="row1">
+        <div class="partner-logo">
+          <img src="./img/toyota.png" alt="Toyota">
+          <span class="partner-name">Toyota</span>
+        </div>
+        <div class="partner-logo">
+          <img src="./img/bmw.png" alt="BMW">
+          <span class="partner-name">BMW</span>
+        </div>
+        <div class="partner-logo">
+          <img src="./img/mercedes.png" alt="Mercedes">
+          <span class="partner-name">Mercedes</span>
+        </div>
+        <div class="partner-logo">
+          <img src="./img/renault.png" alt="Renault">
+          <span class="partner-name">Renault</span>
+        </div>
+        <div class="partner-logo">
+          <img src="./img/dacia.png" alt="Dacia">
+          <span class="partner-name">Dacia</span>
+        </div>
+        <div class="partner-logo">
+          <img src="./img/ford.png" alt="Ford">
+          <span class="partner-name">Ford</span>
+        </div>
+      </div>
+      
+      <!-- Ligne 2 -->
+      <div class="partners-row" id="row2">
+        <div class="partner-logo">
+          <img src="./img/mitsubishi.png" alt="Mitsubishi">
+          <span class="partner-name">Mitsubishi</span>
+        </div>
+        <div class="partner-logo">
+          <img src="./img/volkswagen.png" alt="Volkswagen">
+          <span class="partner-name">Volkswagen</span>
+        </div>
+        <div class="partner-logo">
+          <img src="./img/nissan.png" alt="Nissan">
+          <span class="partner-name">Nissan</span>
+        </div>
+        <div class="partner-logo">
+          <img src="./img/kia.png" alt="Kia">
+          <span class="partner-name">Kia</span>
+        </div>
+        <div class="partner-logo">
+          <img src="./img/hyundai.png" alt="Hyundai">
+          <span class="partner-name">Hyundai</span>
+        </div>
+      </div>
+      
+      <!-- Ligne 3 -->
+      <div class="partners-row" id="row3">
+        <div class="partner-logo">
+          <img src="./img/porsche.png" alt="Porsche">
+          <span class="partner-name">Porsche</span>
+        </div>
+        <div class="partner-logo">
+          <img src="./img/jaguar.png" alt="Jaguar">
+          <span class="partner-name">Jaguar</span>
+        </div>
+        <div class="partner-logo">
+          <img src="./img/land rover.png" alt="Land Rover">
+          <span class="partner-name">Land Rover</span>
+        </div>
+        <div class="partner-logo">
+          <img src="./img/volkswagen.png" alt="Volkswagen">
+          <span class="partner-name">Volkswagen</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="contactez-nous" id="contact">
+    <div class="contactez-nous-container">
+        <div class="contactez-nous-content">
+            <h2 class="contactez-nous-title">Contactez-Nous</h2>
+            <p class="contactez-nous-subtitle">
+                Prêt à trouver le véhicule de vos rêves ? Venez nous rencontrer dans notre concession 
+                ou contactez-nous dès aujourd'hui pour une expérience personnalisée.
+            </p>
+            <div class="contactez-nous-buttons">
+                <a href="#visite" class="contact-btn btn-visite">
+                    <i class="fas fa-calendar-alt btn-icon"></i>
+                    Faire une visite
+                </a>
+                <a href="tel:+24101234567" class="contact-btn btn-contact">
+                    <i class="fas fa-phone-alt btn-icon"></i>
+                    Nous contacter
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <!-- FOOTER -->
+   <!-- Footer Section -->
+<footer class="footer-section">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <a href="index.html" class="footer-logo">
+                    <img src="./img/logo.png" alt="LUXURY CARS Logo">
+                  
+                </a>               
+                <p class="footer-text">Votre partenaire automobile de confiance depuis 1995. Nous vous accompagnons dans l'acquisition de votre véhicule avec expertise et professionnalisme.</p>
+            </div>
+            <div class="footer-column">
+                <h3 class="footer-column-title">Liens utiles</h3>
+                <ul class="footer-links">
+                    <li><a href="vehicules.html">Véhicules</a></li>
+                    <li><a href="nouveautes.html">Nouveautés</a></li>
+                    <li><a href="vedettes.html">Vedettes</a></li>
+                    <li><a href="a-propos.html">À propos</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3 class="footer-column-title">Contact</h3>
+                <ul class="footer-contact">
+                    <li><i class="fas fa-map-marker-alt"></i>Avenue du Commerce<br>Libreville, Gabon</li>
+                    <li><i class="fas fa-phone-alt"></i>+241 01 23 45 67</li>
+                    <li><i class="fas fa-envelope"></i> contact@lyconcessionnaire.com</li>
+                    <li><i class="fas fa-map-pin"></i> BP 1234 Libreville</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3 class="footer-column-title">Newsletter</h3>
+                <p class="footer-newsletter-text">Abonnez-vous pour recevoir nos dernières actualités et offres.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Votre email">
+                    <button class="newsletter-button"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-legal">
+                <a href="#">Mentions légales</a>
+                <a href="#">Politique de confidentialité</a>
+                <p>© 2025 LUXURY CARS. Tous droits réservés.</p>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="footer-credit">
+                 <p>Site réalisé par <a href="#" style="text-decoration: none"><strong>PIXORA</strong></a></p>
+            </div>
+        </div>
+    </div>
+</footer>
+  
+
+
+  
+
+  
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/8.4.5/swiper-bundle.min.js"></script>
+  <script>
+    /* ===== NAVBAR hide/show ===== */
+    (function() {
+      const navbar = document.getElementById('navbar');
+      let lastScroll = 0;
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            if (currentScroll <= 10) {
+              navbar.classList.add('at-top');
+              navbar.classList.remove('scrolled');
+            } else if (currentScroll > lastScroll && currentScroll > 120) {
+              navbar.classList.remove('at-top');
+              navbar.classList.add('hidden');
+            } else {
+              navbar.classList.remove('hidden');
+              navbar.classList.add('scrolled');
+            }
+            lastScroll = currentScroll <= 0 ? 0 : currentScroll;
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+    })();
+
+    /* ===== Mega Menu Desktop ===== */
+    (function() {
+      const vehiculesBtn = document.getElementById('vehiculesBtn');
+      const megaMenu = document.getElementById('megaMenu');
+      const megaMenuMain = document.getElementById('megaMenuMain');
+
+      function renderMegaCategory(key) {
+        const categoryData = {
+          'all': [
+            { title: 'BMW Série 3', link: 'berline.html', img: 'https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg' },
+            { title: 'Mercedes Classe C', link: 'berline.html', img: 'https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg' },
+            { title: 'Audi Q5', link: 'suv.html', img: 'https://images.pexels.com/photos/919073/pexels-photo-919073.jpeg' },
+            { title: 'BMW X3', link: 'suv.html', img: 'https://images.pexels.com/photos/919073/pexels-photo-919073.jpeg' },
+            { title: 'Ford Ranger', link: 'pickup.html', img: 'https://images.pexels.com/photos/1335077/pexels-photo-1335077.jpeg' },
+            { title: 'Yamaha R1', link: 'motos.html', img: 'https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg' },
+          ],
+          'berlines': [
+            { title: 'BMW Série 3', link: 'berline.html', img: 'https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg' },
+            { title: 'Mercedes Classe C', link: 'berline.html', img: 'https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg' },
+          ],
+          'suv': [
+            { title: 'Audi Q5', link: 'suv.html', img: 'https://images.pexels.com/photos/919073/pexels-photo-919073.jpeg' },
+            { title: 'BMW X3', link: 'suv.html', img: 'https://images.pexels.com/photos/919073/pexels-photo-919073.jpeg' },
+            { title: 'Range Rover', link: 'suv.html', img: 'https://images.pexels.com/photos/116675/pexels-photo-116675.jpeg' },
+          ],
+          'pickup': [
+            { title: 'Ford Ranger', link: 'pickup.html', img: 'https://images.pexels.com/photos/1335077/pexels-photo-1335077.jpeg' },
+            { title: 'Toyota Hilux', link: 'pickup.html', img: 'https://images.pexels.com/photos/1149831/pexels-photo-1149831.jpeg' },
+          ],
+          'camions': [
+            { title: 'Iveco Daily', link: 'camions.html', img: 'https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg' },
+            { title: 'Mercedes Atego', link: 'camions.html', img: 'https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg' },
+          ],
+          'motos': [
+            { title: 'Yamaha R1', link: 'motos.html', img: 'https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg' },
+            { title: 'Honda CBR', link: 'motos.html', img: 'https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg' },
+          ],
+          'bus': [
+            { title: 'Mercedes Sprinter', link: 'bus.html', img: 'https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg' },
+            { title: 'Iveco Crossway', link: 'bus.html', img: 'https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg' },
+          ]
+        };
+        const items = categoryData[key] || [];
+        megaMenuMain.innerHTML = items.map(it => `
+          <a href="${it.link}" class="mega-card">
+            <img src="${it.img}" alt="${it.title}" class="mega-card-image">
+            <div class="mega-card-title">${it.title}</div>
+          </a>
+        `).join('');
+      }
+
+      const megaLinks = document.querySelectorAll('.mega-menu-sidebar a[data-tab]');
+      megaLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const key = link.dataset.tab;
+          megaLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+          renderMegaCategory(key);
+        });
+      });
+
+      vehiculesBtn.addEventListener('mouseenter', () => {
+        megaMenu.style.display = 'block';
+        renderMegaCategory('all');
+      });
+
+      megaMenu.addEventListener('mouseleave', () => {
+        megaMenu.style.display = 'none';
+      });
+    })();
+
+    /* ===== Mobile Menu ===== */
+    (function() {
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileVehiculesBtn = document.getElementById('mobileVehiculesBtn');
+      const mobileMegaMenu = document.getElementById('mobileMegaMenu');
+      const backButton = document.getElementById('backButton');
+      const mobileMegaSidebar = document.getElementById('mobileMegaSidebar');
+      const mobileMegaContent = document.getElementById('mobileMegaContent');
+
+      function toggleMobileMenu() {
+        mobileMenu.classList.toggle('open');
+        hamburger.classList.toggle('open');
+      }
+
+      function openMobileMegaMenu() {
+        mobileMegaMenu.classList.add('open');
+      }
+
+      function closeMobileMegaMenu() {
+        mobileMegaMenu.classList.remove('open');
+      }
+
+      hamburger.addEventListener('click', toggleMobileMenu);
+
+      mobileVehiculesBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        openMobileMegaMenu();
+      });
+
+      backButton.addEventListener('click', () => {
+        closeMobileMegaMenu();
+        mobileMenu.classList.add('open');
+        hamburger.classList.add('open');
+      });
+
+      function renderMobileMegaCategory(key) {
+        const categoryData = {
+          'all': [
+            { title: 'BMW Série 3', link: 'berline.html' },
+            { title: 'Audi Q5', link: 'suv.html' },
+            { title: 'Ford Ranger', link: 'pickup.html' },
+            { title: 'Yamaha R1', link: 'motos.html' },
+            { title: 'Mercedes Sprinter', link: 'bus.html' }
+          ],
+          'berlines': [
+            { title: 'BMW Série 3', link: 'berline.html' },
+            { title: 'Mercedes Classe C', link: 'berline.html' }
+          ],
+          'suv': [
+            { title: 'Audi Q5', link: 'suv.html' },
+            { title: 'BMW X3', link: 'suv.html' },
+            { title: 'Range Rover', link: 'suv.html' }
+          ],
+          'pickup': [
+            { title: 'Ford Ranger', link: 'pickup.html' },
+            { title: 'Toyota Hilux', link: 'pickup.html' }
+          ],
+          'camions': [
+            { title: 'Iveco Daily', link: 'camions.html' },
+            { title: 'Mercedes Atego', link: 'camions.html' }
+          ],
+          'motos': [
+            { title: 'Yamaha R1', link: 'motos.html' },
+            { title: 'Honda CBR', link: 'motos.html' }
+          ],
+          'bus': [
+            { title: 'Mercedes Sprinter', link: 'bus.html' },
+            { title: 'Iveco Crossway', link: 'bus.html' }
+          ]
+        };
+        const items = categoryData[key] || [];
+        mobileMegaContent.innerHTML = items.map(it => `
+          <a href="${it.link}" class="mobile-card">${it.title}</a>
+        `).join('');
+      }
+
+      const mobileMegaLinks = mobileMegaSidebar.querySelectorAll('a[data-tab]');
+      mobileMegaLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const key = link.dataset.tab;
+          mobileMegaLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+          renderMobileMegaCategory(key);
+        });
+      });
+
+      renderMobileMegaCategory('all');
+    })();
+
+    /* ===== HERO video carousel ===== */
+    (function() {
+      const videos = Array.from(document.querySelectorAll('video.slide-video'));
+      const dotsContainer = document.getElementById('dots');
+      const titleEl = document.getElementById('slideTitle');
+      const descEl = document.getElementById('slideDesc');
+      const learnBtn = document.getElementById('learnBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const slidesMeta = [
+        { title: 'TOYOTA LAND CRUISER 2024', desc: 'Plus robuste, plus ingénieux et plus audacieux que jamais, le mythique 4x4 de Toyota redéfinit le champ des possibles en tout-terrain.' },
+        { title: 'SUZUKI GRAND VITARA', desc: 'La Suzuki Grand Vitara se démarque dès le premier regard avec son style à la fois robuste et sophistiqué.' },
+        { title: 'KAIYI', desc: 'La Kaiyi X7 incarne une nouvelle ère de sophistication et de puissance dans l’univers des SUV.' }
+      ];
+      let current = 0;
+      let timer = null;
+      let autoplayDelay = 30000;
+
+      videos.forEach((v, i) => {
+        const d = document.createElement('div');
+        d.className = 'dot';
+        if (i === 0) d.classList.add('active');
+        d.dataset.index = i;
+        d.addEventListener('click', () => { show(i); resetTimer(); });
+        dotsContainer.appendChild(d);
+      });
+
+      const dots = Array.from(document.querySelectorAll('.dot'));
+
+      function show(index) {
+        videos.forEach((v, i) => {
+          if (i === index) {
+            v.classList.add('active');
+            try { v.play(); } catch(e) {}
+          } else {
+            v.classList.remove('active');
+            try { v.pause(); v.currentTime = 0; } catch(e) {}
+          }
+        });
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+        titleEl.textContent = slidesMeta[index].title;
+        descEl.textContent = slidesMeta[index].desc;
+        current = index;
+      }
+
+      function next() { show((current + 1) % videos.length); }
+
+      function resetTimer() {
+        if (timer) clearInterval(timer);
+        timer = setInterval(next, autoplayDelay);
+      }
+
+      resetTimer();
+
+      nextBtn.addEventListener('click', () => { next(); resetTimer(); });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          videos.forEach(v => v.pause());
+        } else {
+          videos[current].play();
+        }
+      });
+
+      show(0);
+    })();
+
+    // Initialisation du Swiper pour le carrousel
+  document.addEventListener('DOMContentLoaded', function() {
+    const swiper = new Swiper('.recent-vehicles-swiper', {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      loop: true,
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+      breakpoints: {
+        640: {
+          slidesPerView: 2,
+          spaceBetween: 20,
+        },
+        992: {
+          slidesPerView: 3,
+          spaceBetween: 25,
+        },
+      },
+      autoplay: {
+        delay: 5000,
+        disableOnInteraction: false,
+      },
+    });
+  });
+  document.addEventListener('DOMContentLoaded', function() {
+    const video = document.querySelector('.my-movie-video');
+    const playPauseBtn = document.querySelector('.my-movie-play-pause-btn');
+    const volumeBtn = document.querySelector('.my-movie-volume-btn');
+    const volumeSlider = document.querySelector('.my-movie-volume-slider');
+    const progressBar = document.querySelector('.my-movie-progress');
+    const progressContainer = document.querySelector('.my-movie-progress-bar');
+    const fullscreenBtn = document.querySelector('.my-movie-fullscreen-btn');
+    const videoContainer = document.querySelector('.my-movie-video-container');
+    
+    // Play/Pause functionality
+    playPauseBtn.addEventListener('click', function() {
+        if (video.paused) {
+            video.play();
+            playPauseBtn.classList.add('my-movie-playing');
+        } else {
+            video.pause();
+            playPauseBtn.classList.remove('my-movie-playing');
+        }
+    });
+    
+    // Volume control
+    volumeBtn.addEventListener('click', function() {
+        video.muted = !video.muted;
+        volumeBtn.classList.toggle('my-movie-muted');
+        volumeSlider.value = video.muted ? 0 : video.volume;
+    });
+    
+    volumeSlider.addEventListener('input', function() {
+        video.volume = volumeSlider.value;
+        video.muted = (volumeSlider.value === 0);
+        volumeBtn.classList.toggle('my-movie-muted', volumeSlider.value === 0);
+    });
+    
+    // Progress bar
+    video.addEventListener('timeupdate', function() {
+        const progress = (video.currentTime / video.duration) * 100;
+        progressBar.style.width = `${progress}%`;
+    });
+    
+    progressContainer.addEventListener('click', function(e) {
+        const rect = this.getBoundingClientRect();
+        const pos = (e.clientX - rect.left) / this.offsetWidth;
+        video.currentTime = pos * video.duration;
+    });
+    
+    // Fullscreen functionality
+    fullscreenBtn.addEventListener('click', function() {
+        if (!document.fullscreenElement) {
+            if (videoContainer.requestFullscreen) {
+                videoContainer.requestFullscreen();
+            } else if (videoContainer.webkitRequestFullscreen) {
+                videoContainer.webkitRequestFullscreen();
+            } else if (videoContainer.msRequestFullscreen) {
+                videoContainer.msRequestFullscreen();
+            }
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            } else if (document.msExitFullscreen) {
+                document.msExitFullscreen();
+            }
+        }
+    });
+});
+
+
+document.addEventListener('DOMContentLoaded', function() {
+      // Configuration de l'Intersection Observer pour l'animation
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+      };
+      
+      const observer = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // Ajoute un délai progressif pour chaque ligne
+            const rowId = entry.target.id;
+            const delay = rowId === 'row1' ? 0 : rowId === 'row2' ? 300 : 600;
+            
+            setTimeout(() => {
+              entry.target.classList.add('visible');
+            }, delay);
+            
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+      
+      // Observer chaque ligne de logos
+      const rows = document.querySelectorAll('.partners-row');
+      rows.forEach(row => {
+        observer.observe(row);
+      });
+      
+      // Fonction pour ajuster dynamiquement le nombre de logos par ligne
+      function adjustLogosPerRow() {
+        const containerWidth = document.querySelector('.partners-container').offsetWidth;
+        const logoWidth = 150; // Largeur fixe d'un logo
+        const gap = 40; // Espacement entre les logos
+        
+        // Calcul du nombre maximum de logos par ligne
+        let maxLogosPerRow = Math.floor((containerWidth + gap) / (logoWidth + gap));
+        maxLogosPerRow = Math.min(maxLogosPerRow, 6); // Maximum 6 logos
+        
+        // Ajuster l'affichage des logos
+        rows.forEach(row => {
+          const logos = row.querySelectorAll('.partner-logo');
+          logos.forEach((logo, index) => {
+            if (index >= maxLogosPerRow) {
+              logo.style.display = 'none';
+            } else {
+              logo.style.display = 'flex';
+            }
+          });
+        });
+      }
+      
+      // Ajuster au chargement et au redimensionnement
+      window.addEventListener('load', adjustLogosPerRow);
+      window.addEventListener('resize', adjustLogosPerRow);
+    });
+
+  
+  </script>
+</body>
+</html>

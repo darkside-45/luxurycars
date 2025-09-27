@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Berlines - LUXURY CARS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --accent: #8a1715;
+      --secondary: #2c3e50;
+      --nav-height: 72px;
+      --white-rgba: rgba(255, 255, 255, 0.95);
+      --text-dark: #2c3e50;
+      --text-light: #7f8c8d;
+      --gold: #e9c619;
+      --white: #ffffff;
+      --black: #000000;
+      --light-gray: #f8f9fa;
+      --border-gray: #e0e0e0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      text-decoration: none !important;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-dark);
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    /* Personnalisation de la barre de défilement */
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--light-gray);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(to bottom, #8a1715, #8a1715);
+      border-radius: 10px;
+      border: 2px solid transparent;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(to bottom, #8a1715,#8a1715);
+    }
+
+    /* Pour Firefox */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color:#8a1715 transparent;
+    }
+
+    /* Animation fluide pour le défilement */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Style pour les éléments avec défilement interne */
+    .scroll-container {
+      scrollbar-width: thin;
+      scrollbar-color: #8a1715 transparent;
+    }
+
+    .scroll-container::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .scroll-container::-webkit-scrollbar-track {
+      background: var(--light-gray);
+      border-radius: 4px;
+    }
+
+    .scroll-container::-webkit-scrollbar-thumb {
+      background: #8a1715;
+      border-radius: 4px;
+    }
+
+    .scroll-container::-webkit-scrollbar-thumb:hover {
+      background: #8a1715;
+    }
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      gap: 16px;
+      background: transparent;
+      color: var(--secondary);
+      z-index: 1200;
+      transition: all 0.3s ease;
+
+    }
+    .navbar.at-top {
+      background: transparent;
+      color: var(--white);
+    }
+    .navbar.scrolled {
+      background: var(--white);
+      color: var(--black);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    .navbar.scrolled .nav-left a {
+      color: var(--text-dark);
+    }
+    .navbar.scrolled .nav-left a:hover {
+      color: var(--gold);
+    }
+    .navbar.hidden {
+      transform: translateY(-100%);
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-left a {
+      color: var(--text-dark);
+      text-decoration: none !important;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 6px;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      justify-content: space-between;
+    }
+    .brand-logo {
+      width: 80px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      order: 1;
+    }
+    #logo-img {
+      height: 60px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
+    }
+    .hamburger {
+      display: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      background: rgba(255, 255, 255, 0.9);
+      flex-shrink: 0;
+      position: relative;
+      order: 2;
+      padding: 0;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #8a1715;
+      border-radius: 2px;
+      position: absolute;
+      transition: all 0.3s;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .hamburger span::before,
+    .hamburger span::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 2px;
+      background: #8a1715;
+      border-radius: 2px;
+      transition: all 0.3s;
+      left: 0;
+    }
+    .hamburger span::before {
+      top: -8px;
+    }
+    .hamburger span::after {
+      top: 8px;
+    }
+    .hamburger.open span {
+      background: transparent;
+    }
+    .hamburger.open span::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+    .hamburger.open span::after {
+      top: 0;
+      transform: rotate(-45deg);
+    }
+    /* ===== MEGA MENU DESKTOP ===== */
+    .mega-menu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: var(--nav-height);
+      background: white;
+      box-shadow: 0 10px 30px rgba(12, 18, 24, 0.08);
+      z-index: 1100;
+      display: none;
+      padding: 20px 0;
+    }
+    .mega-menu-content {
+      display: flex;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      gap: 30px;
+    }
+    .mega-menu-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 200px;
+      padding: 0 20px;
+      border-right: 1px solid var(--border-gray);
+    }
+    .mega-menu-sidebar a {
+      display: block;
+      padding: 10px 0;
+      color: var(--text-dark);
+      text-decoration: none !important;
+      font-weight: 600;
+      transition: all 0.3s;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    }
+    .mega-menu-sidebar a:hover, .mega-menu-sidebar a.active {
+      color: var(--gold);
+    }
+    .mega-menu-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    .mega-card {
+      text-decoration: none !important;
+      color: inherit;
+    }
+    .mega-card-image {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .mega-card-title {
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: color 0.3s;
+    }
+    .mega-card:hover .mega-card-title {
+      color: var(--gold);
+    }
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      display: none;
+      background: #fff;
+      border-top: 1px solid rgba(0, 0, 0, 0.04);
+      box-shadow: 0 10px 30px rgba(12, 18, 24, 0.08);
+      z-index: 1100;
+      padding: 18px 0;
+      max-height: calc(100vh - var(--nav-height));
+      overflow-y: auto;
+      flex-direction: column;
+    }
+    .mobile-menu.open {
+      display: flex;
+    }
+    .mobile-menu a {
+      display: block;
+      padding: 12px 28px;
+      color: var(--text-dark);
+      text-decoration: none !important;
+      font-weight: 600;
+      transition: all 0.3s;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    }
+    .mobile-menu a:hover {
+      color: var(--gold);
+      background: rgba(0, 0, 0, 0.02);
+    }
+    /* ===== MOBILE MEGA MENU ===== */
+    .mobile-mega-menu {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      display: none;
+      background: #fff;
+      border-top: 1px solid rgba(0, 0, 0, 0.04);
+      box-shadow: 0 10px 30px rgba(12, 18, 24, 0.08);
+      z-index: 1100;
+      padding: 18px 0;
+      max-height: calc(100vh - var(--nav-height));
+      overflow-y: auto;
+    }
+    .mobile-mega-menu.open {
+      display: block;
+    }
+    .mobile-mega-header {
+      display: flex;
+      align-items: center;
+      padding: 0 28px 12px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      margin-bottom: 12px;
+    }
+    .back-button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      margin-right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .back-icon {
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 16px;
+    }
+    .mobile-mega-title {
+      font-weight: 600;
+      color: var(--text-dark);
+      font-size: 18px;
+    }
+    .mobile-mega-sidebar {
+      padding: 0 28px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      margin-bottom: 12px;
+    }
+    .mobile-mega-sidebar a {
+      display: block;
+      padding: 10px 0;
+      color: var(--text-dark);
+      text-decoration: none !important;
+      font-weight: 600;
+      transition: all 0.3s;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    }
+    .mobile-mega-sidebar a:hover, .mobile-mega-sidebar a.active {
+      color: var(--gold);
+    }
+    .mobile-mega-content {
+      padding: 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .mobile-card {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-dark);
+      font-weight: 600;
+      text-decoration: none !important;
+    }
+    .mobile-card:hover {
+      color: var(--gold);
+    }
+    /* ===== HERO BERLINES ===== */
+    .berlines-hero {
+      position: relative;
+      height: 50vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('./img/su7.jpeg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      margin-top: var(--nav-height);
+    }
+
+    .berlines-hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: var(--gold);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .berlines-hero-content p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .breadcrumb a {
+      color: var(--gold);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: white;
+    }
+
+    .breadcrumb span {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* ===== SECTION BERLINES ===== */
+    .berlines-section {
+      padding: 80px 0;
+      background-color: white;
+    }
+
+    .berlines-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin: 0 0 16px;
+      color: var(--text-dark);
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      margin: 0;
+    }
+
+    .berlines-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .vehicle-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+    }
+
+    .vehicle-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .vehicle-image {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .vehicle-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .vehicle-card:hover .vehicle-image img {
+      transform: scale(1.05);
+    }
+
+    .vehicle-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #8a1715;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .vehicle-details {
+      padding: 20px;
+    }
+
+    .vehicle-price {
+      color: #8a1715;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .vehicle-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .vehicle-location {
+      color: var(--text-light);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .vehicle-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spec-tag {
+      background: var(--light-gray);
+      color: var(--text-dark);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-top: 50px;
+    }
+
+    .pagination-btn {
+      padding: 12px 24px;
+      border: 2px solid var(--accent);
+      background: white;
+      color: var(--accent);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .pagination-btn:hover:not(:disabled) {
+      background: var(--accent);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .pagination-btn.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    .pagination-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .page-numbers {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .page-btn {
+      padding: 8px 16px;
+      border: 1px solid var(--border-gray);
+      background: white;
+      color: var(--text-dark);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .page-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .page-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-section {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: white;
+      padding: 60px 0 20px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-column-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #e9c619;
+      position: relative;
+    }
+
+    .footer-column-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: #8a1715;
+      border-radius: 2px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: white;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .footer-logo img {
+      width: 50px;
+      height: auto;
+    }
+
+    .footer-text {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    .footer-links a:hover {
+      color: #e9c619;
+      padding-left: 5px;
+    }
+
+    .footer-contact {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-contact li {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .footer-contact i {
+      color: #e9c619;
+      width: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer-newsletter-text {
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 12px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .newsletter-form input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .newsletter-form input:focus {
+      outline: none;
+      border-color: #e9c619;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .newsletter-button {
+      padding: 12px 15px;
+      background: linear-gradient(45deg, #8a1715, #9e1b19);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .newsletter-button:hover {
+      background: linear-gradient(45deg, #9e1b19, #b2201d);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-legal {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .footer-legal a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer-legal a:hover {
+      color: #e9c619;
+    }
+
+    .footer-legal p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 15px;
+    }
+
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      color: white;
+      text-decoration: none;
+    }
+
+    .footer-social a:hover {
+      background: #e9c619;
+      transform: translateY(-3px);
+      color: #2c3e50;
+    }
+
+    .footer-credit {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+    }
+
+    .footer-credit a {
+      color: #e9c619;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .footer-credit a:hover {
+      color: #ffd700;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .berlines-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .berlines-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .berlines-hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+    
+
+      .hamburger {
+        display: flex;
+      }
+      .nav-left {
+        display: none;
+      }
+      .nav-right {
+        width: auto;
+        justify-content: flex-end;
+      }
+      .mega-menu {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .berlines-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .berlines-hero {
+        height: 40vh;
+      }
+      
+      .berlines-hero-content h1 {
+        font-size: 2rem;
+      }
+      
+      .berlines-hero-content p {
+        font-size: 1rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .pagination {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .page-numbers {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .berlines-hero-content h1 {
+        font-size: 1.8rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .page-numbers {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    /* Responsive */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-section {
+        padding: 40px 0 20px;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .footer-column-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .footer-logo {
+        justify-content: center;
+    }
+    
+    .footer-contact li {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .footer-legal {
+        justify-content: center;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .footer-social {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .newsletter-form {
+        flex-direction: column;
+    }
+    
+    .footer-legal {
+        gap: 10px;
+    }
+    
+    .footer-legal a {
+        display: block;
+        text-align: center;
+    }
+}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar at-top" id="navbar">
+    <div class="brand-logo">
+      <img id="logo-img" src="./img/logo.png" alt="LUXURY CARS Logo">
+    </div>
+    <div class="nav-right">
+      <div class="nav-left">
+        <a href="#" id="vehiculesBtn" aria-haspopup="true" aria-expanded="false">Véhicules ▾</a>
+         <a href="nouveautes.html">Nouveautés</a>
+        <a href="vedettes.html">Vedettes</a>
+        <a href="a-propos.html">À Propos</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MEGA MENU DESKTOP -->
+  <div class="mega-menu" id="megaMenu">
+    <div class="mega-menu-content">
+      <div class="mega-menu-sidebar">
+        <a href="vehicules.html" data-tab="all" class="active">Tout</a>
+        <a href="berlines.html" data-tab="berlines">Berlines</a>
+        <a href="suv.html" data-tab="suv">SUV</a>
+        <a href="pickup.html" data-tab="pickup">Pickup</a>
+        <a href="camions.html" data-tab="camions">Camions</a>
+        <a href="motos.html" data-tab="motos">Motos</a>
+        <a href="bus.html" data-tab="bus">Bus</a>
+      </div>
+      <div class="mega-menu-main" id="megaMenuMain">
+        <!-- Contenu dynamique -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <nav class="mobile-menu" id="mobileMenu">
+     <a href="nouveautes.html">Nouveautés</a>
+        <a href="vedettes.html">Vedettes</a>
+        <a href="a-propos.html">À Propos</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+    <a href="#" id="mobileVehiculesBtn">Véhicules ▾</a>
+  </nav>
+
+  <!-- MOBILE MEGA MENU -->
+  <nav class="mobile-mega-menu" id="mobileMegaMenu">
+    <div class="mobile-mega-header">
+      <button class="back-button" id="backButton">
+        <div class="back-icon">←</div>
+      </button>
+      <div class="mobile-mega-title">Catégories de véhicules</div>
+    </div>
+    <div class="mobile-mega-sidebar" id="mobileMegaSidebar">
+      <a href="vehicules.html" data-tab="all" class="active">Tout</a>
+      <a href="berlines.html" data-tab="berlines">Berlines</a>
+      <a href="suv.html" data-tab="suv">SUV</a>
+      <a href="pickup.html" data-tab="pickup">Pickup</a>
+      <a href="camions.html" data-tab="camions">Camions</a>
+      <a href="motos.html" data-tab="motos">Motos</a>
+      <a href="bus.html" data-tab="bus">Bus</a>
+    </div>
+    <div class="mobile-mega-content" id="mobileMegaContent">
+      <!-- Contenu dynamique -->
+    </div>
+  </nav>
+
+  <!-- HERO SECTION BERLINES -->
+  <section class="berlines-hero">
+    <div class="berlines-hero-content">
+      <h1>Nos Berlines</h1>
+      <p>Découvrez notre sélection exclusive de berlines haut de gamme</p>
+      <div class="breadcrumb">
+        <a href="index.html">Accueil</a>
+        <span>></span>
+        <span>Berlines</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION VÉHICULES BERLINES -->
+  <section class="berlines-section">
+    <div class="berlines-container">
+      <div class="section-header">
+        <h2 class="section-title">Notre Collection de Berlines</h2>
+        <p class="section-subtitle">40 berlines disponibles - Trouvez celle qui vous correspond</p>
+      </div>
+
+      <div class="berlines-grid" id="vehiclesGrid">
+        <!-- Les véhicules seront chargés dynamiquement par JavaScript -->
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <button class="pagination-btn" id="prevPage" disabled>Précédent</button>
+        <div class="page-numbers" id="pageNumbers">
+          <!-- Les numéros de page seront générés dynamiquement -->
+        </div>
+        <button class="pagination-btn" id="nextPage">Suivant</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-section">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <a href="index.html" class="footer-logo">
+                    <img src="./img/logo.png" alt="LUXURY CARS Logo">
+                    LUXURY CARS
+                </a>               
+                <p class="footer-text">Votre partenaire automobile de confiance depuis 1995. Nous vous accompagnons dans l'acquisition de votre véhicule avec expertise et professionnalisme.</p>
+            </div>
+            <div class="footer-column">
+                <h3 class="footer-column-title">Liens utiles</h3>
+                <ul class="footer-links">
+                   <li><a href="vehicules.html">Véhicules</a></li>
+                    <li><a href="nouveautes.html">Nouveautés</a></li>
+                    <li><a href="vedettes.html">Vedettes</a></li>
+                    <li><a href="a-propos.html">À propos</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3 class="footer-column-title">Contact</h3>
+                <ul class="footer-contact">
+                    <li><i class="fas fa-map-marker-alt"></i>Avenue du Commerce<br>Libreville, Gabon</li>
+                    <li><i class="fas fa-phone-alt"></i>+241 01 23 45 67</li>
+                    <li><i class="fas fa-envelope"></i> contact@luxurycars.com</li>
+                    <li><i class="fas fa-map-pin"></i> BP 1234 Libreville</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3 class="footer-column-title">Newsletter</h3>
+                <p class="footer-newsletter-text">Abonnez-vous pour recevoir nos dernières actualités et offres.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Votre email">
+                    <button class="newsletter-button"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-legal">
+                <a href="#">Mentions légales</a>
+                <a href="#">Politique de confidentialité</a>
+                <p>© 2025 LUXURY CARS. Tous droits réservés.</p>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="footer-credit">
+                 <p>Site réalisé par <a href="#" style="text-decoration: none"><strong>PIXORA</strong></a></p>
+            </div>
+        </div>
+    </div>
+  </footer>
+
+  <script>
+    // Données des véhicules (40 berlines)
+    const vehiclesData = [
+      // Ligne 1
+      { name: "MERCEDES CLASSE S (2024)", price: "45 000 000 F CFA", image: "./img/cross.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "BMW SÉRIE 7 (2023)", price: "42 000 000 F CFA", image: "./img/gd-vitara.webp", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "AUDI A8 (2024)", price: "38 000 000 F CFA", image: "./img/L200.webp", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "LEXUS LS (2023)", price: "36 000 000 F CFA", image: "./img/palisade.jpg", specs: ["Automatique", "Hybride", "5 Places", "0 km"] },
+      
+      // Ligne 2
+      { name: "ROLLS-ROYCE GHOST (2024)", price: "85 000 000 F CFA", image: "./img/sportage.webp", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "BENTLEY FLYING SPUR (2023)", price: "75 000 000 F CFA", image: "./img/jetour-dash.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "PORSCHE PANAMERA (2024)", price: "52 000 000 F CFA", image: "./img/tx-prado.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "MASERATI QUATTROPORTE (2023)", price: "48 000 000 F CFA", image: "./img/ZX Auto.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      
+      // Ligne 3
+      { name: "JAGUAR XJ (2024)", price: "44 000 000 F CFA", image: "./img/jaguar-xj.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "CADILLAC CT6 (2023)", price: "40 000 000 F CFA", image: "./img/cadillac-ct6.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "GENESIS G90 (2024)", price: "38 000 000 F CFA", image: "./img/genesis-g90.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "VOLVO S90 (2023)", price: "35 000 000 F CFA", image: "./img/volvo-s90.jpg", specs: ["Automatique", "Hybride", "5 Places", "0 km"] },
+      
+      // Ligne 4
+      { name: "MERCEDES CLASSE E (2024)", price: "32 000 000 F CFA", image: "./img/mercedes-classe-e.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "BMW SÉRIE 5 (2023)", price: "30 000 000 F CFA", image: "./img/bmw-serie5.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "AUDI A6 (2024)", price: "28 000 000 F CFA", image: "./img/audi-a6.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "LEXUS ES (2023)", price: "26 000 000 F CFA", image: "./img/lexus-es.jpg", specs: ["Automatique", "Hybride", "5 Places", "0 km"] },
+      
+      // Ligne 5
+      { name: "TESLA MODEL S (2024)", price: "50 000 000 F CFA", image: "./img/tesla-model-s.jpg", specs: ["Automatique", "Électrique", "5 Places", "0 km"] },
+      { name: "LUCID AIR (2023)", price: "55 000 000 F CFA", image: "./img/lucid-air.jpg", specs: ["Automatique", "Électrique", "5 Places", "0 km"] },
+      { name: "HYUNDAI IONIQ 6 (2024)", price: "25 000 000 F CFA", image: "./img/hyundai-ioniq6.jpg", specs: ["Automatique", "Électrique", "5 Places", "0 km"] },
+      { name: "POLESTAR 2 (2023)", price: "28 000 000 F CFA", image: "./img/polestar-2.jpg", specs: ["Automatique", "Électrique", "5 Places", "0 km"] },
+      
+      // Ligne 6
+      { name: "MERCEDES CLASSE C (2024)", price: "22 000 000 F CFA", image: "./img/mercedes-classe-c.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "BMW SÉRIE 3 (2023)", price: "20 000 000 F CFA", image: "./img/bmw-serie3.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "AUDI A4 (2024)", price: "18 000 000 F CFA", image: "./img/audi-a4.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "VOLKSWAGEN ARTEON (2023)", price: "16 000 000 F CFA", image: "./img/vw-arteon.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      
+      // Ligne 7
+      { name: "ALFA ROMEO GIULIA (2024)", price: "24 000 000 F CFA", image: "./img/alfa-romeo-giulia.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "INFINITI Q50 (2023)", price: "22 000 000 F CFA", image: "./img/infiniti-q50.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "ACURA TLX (2024)", price: "20 000 000 F CFA", image: "./img/acura-tlx.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "LINCOLN CONTINENTAL (2023)", price: "26 000 000 F CFA", image: "./img/lincoln-continental.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      
+      // Ligne 8
+      { name: "KIA K8 (2024)", price: "14 000 000 F CFA", image: "./img/kia-k8.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "HYUNDAI SONATA (2023)", price: "12 000 000 F CFA", image: "./img/hyundai-sonata.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "TOYOTA CROWN (2024)", price: "15 000 000 F CFA", image: "./img/toyota-crown.jpg", specs: ["Automatique", "Hybride", "5 Places", "0 km"] },
+      { name: "HONDA ACCORD (2023)", price: "11 000 000 F CFA", image: "./img/honda-accord.jpg", specs: ["Automatique", "Hybride", "5 Places", "0 km"] },
+      
+      // Ligne 9
+      { name: "NISSAN ALTIMA (2024)", price: "10 000 000 F CFA", image: "./img/nissan-altima.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "MAZDA 6 (2023)", price: "9 500 000 F CFA", image: "./img/mazda-6.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "SUBARU LEGACY (2024)", price: "9 000 000 F CFA", image: "./img/subaru-legacy.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "CHEVROLET MALIBU (2023)", price: "8 500 000 F CFA", image: "./img/chevrolet-malibu.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      
+      // Ligne 10
+      { name: "FORD FUSION (2024)", price: "8 000 000 F CFA", image: "./img/ford-fusion.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "PEUGEOT 508 (2023)", price: "9 000 000 F CFA", image: "./img/peugeot-508.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] },
+      { name: "CITROËN C5 X (2024)", price: "8 500 000 F CFA", image: "./img/citroen-c5x.jpg", specs: ["Automatique", "Hybride", "5 Places", "0 km"] },
+      { name: "RENAULT TALISMAN (2023)", price: "7 500 000 F CFA", image: "./img/renault-talisman.jpg", specs: ["Automatique", "Essence", "5 Places", "0 km"] }
+    ];
+
+    // Variables pour la pagination
+    let currentPage = 1;
+    const vehiclesPerPage = 8;
+    let totalPages = Math.ceil(vehiclesData.length / vehiclesPerPage);
+
+    // Fonction pour afficher les véhicules
+    function displayVehicles(page) {
+      const vehiclesGrid = document.getElementById('vehiclesGrid');
+      vehiclesGrid.innerHTML = '';
+      
+      const startIndex = (page - 1) * vehiclesPerPage;
+      const endIndex = Math.min(startIndex + vehiclesPerPage, vehiclesData.length);
+      
+      for (let i = startIndex; i < endIndex; i++) {
+        const vehicle = vehiclesData[i];
+        const vehicleCard = document.createElement('div');
+        vehicleCard.className = 'vehicle-card';
+        
+        vehicleCard.innerHTML = `
+          <div class="vehicle-image">
+            <img src="${vehicle.image}" alt="${vehicle.name}">
+            <div class="vehicle-badge">Nouveau</div>
+          </div>
+          <div class="vehicle-details">
+            <div class="vehicle-price">${vehicle.price}</div>
+            <div class="vehicle-name">${vehicle.name}</div>
+            <div class="vehicle-location">Libreville, Gabon</div>
+            <div class="vehicle-specs">
+              ${vehicle.specs.map(spec => `<span class="spec-tag">${spec}</span>`).join('')}
+            </div>
+          </div>
+        `;
+        
+        vehiclesGrid.appendChild(vehicleCard);
+      }
+    }
+
+    // Fonction pour mettre à jour la pagination
+    function updatePagination() {
+      const pageNumbers = document.getElementById('pageNumbers');
+      pageNumbers.innerHTML = '';
+      
+      for (let i = 1; i <= totalPages; i++) {
+        const pageBtn = document.createElement('button');
+        pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+        pageBtn.textContent = i;
+        pageBtn.addEventListener('click', () => {
+          currentPage = i;
+          displayVehicles(currentPage);
+          updatePagination();
+          updateNavigationButtons();
+        });
+        pageNumbers.appendChild(pageBtn);
+      }
+      
+      updateNavigationButtons();
+    }
+
+    // Fonction pour mettre à jour les boutons de navigation
+    function updateNavigationButtons() {
+      const prevPageBtn = document.getElementById('prevPage');
+      const nextPageBtn = document.getElementById('nextPage');
+      
+      prevPageBtn.disabled = currentPage === 1;
+      nextPageBtn.disabled = currentPage === totalPages;
+    }
+
+    // Événements pour les boutons de navigation
+    document.getElementById('prevPage').addEventListener('click', () => {
+      if (currentPage > 1) {
+        currentPage--;
+        displayVehicles(currentPage);
+        updatePagination();
+      }
+    });
+
+    document.getElementById('nextPage').addEventListener('click', () => {
+      if (currentPage < totalPages) {
+        currentPage++;
+        displayVehicles(currentPage);
+        updatePagination();
+      }
+    });
+
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', function() {
+      displayVehicles(currentPage);
+      updatePagination();
+      
+      // Navigation de la navbar
+      const navbar = document.getElementById('navbar');
+      let lastScroll = 0;
+      
+      window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+        
+        if (currentScroll <= 10) {
+          navbar.classList.add('at-top');
+          navbar.classList.remove('scrolled');
+        } else if (currentScroll > lastScroll && currentScroll > 120) {
+          navbar.classList.remove('at-top');
+          navbar.classList.add('hidden');
+        } else {
+          navbar.classList.remove('hidden');
+          navbar.classList.add('scrolled');
+        }
+        
+        lastScroll = currentScroll <= 0 ? 0 : currentScroll;
+      });
+
+      // Menu mobile
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileVehiculesBtn = document.getElementById('mobileVehiculesBtn');
+      const mobileMegaMenu = document.getElementById('mobileMegaMenu');
+      const backButton = document.getElementById('backButton');
+      
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('open');
+        mobileMenu.classList.toggle('open');
+        mobileMegaMenu.classList.remove('open');
+      });
+      
+      mobileVehiculesBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        mobileMenu.classList.remove('open');
+        mobileMegaMenu.classList.add('open');
+      });
+      
+      backButton.addEventListener('click', () => {
+        mobileMegaMenu.classList.remove('open');
+        mobileMenu.classList.add('open');
+      });
+
+      // Mega Menu Desktop
+      const vehiculesBtn = document.getElementById('vehiculesBtn');
+      const megaMenu = document.getElementById('megaMenu');
+      const megaMenuMain = document.getElementById('megaMenuMain');
+
+      function renderMegaCategory(key) {
+        const categoryData = {
+          'all': [
+            { title: 'BMW Série 3', link: 'berline.html', img: 'https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg' },
+            { title: 'Mercedes Classe C', link: 'berline.html', img: 'https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg' },
+            { title: 'Audi Q5', link: 'suv.html', img: 'https://images.pexels.com/photos/919073/pexels-photo-919073.jpeg' },
+            { title: 'BMW X3', link: 'suv.html', img: 'https://images.pexels.com/photos/919073/pexels-photo-919073.jpeg' },
+            { title: 'Ford Ranger', link: 'pickup.html', img: 'https://images.pexels.com/photos/1335077/pexels-photo-1335077.jpeg' },
+            { title: 'Yamaha R1', link: 'motos.html', img: 'https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg' },
+            { title: 'Mercedes Sprinter', link: 'bus.html', img: 'https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg' },
+            { title: 'Iveco Daily', link: 'camions.html', img: 'https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg' },
+            { title: 'Toyota Hilux', link: 'pickup.html', img: 'https://images.pexels.com/photos/1149831/pexels-photo-1149831.jpeg' },
+            { title: 'Range Rover', link: 'suv.html', img: 'https://images.pexels.com/photos/116675/pexels-photo-116675.jpeg' },
+            { title: 'Honda CBR', link: 'motos.html', img: 'https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg' },
+            { title: 'Iveco Crossway', link: 'bus.html', img: 'https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg' }
+          ],
+          'berlines': [
+            { title: 'BMW Série 3', link: 'berline.html', img: 'https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg' },
+            { title: 'Mercedes Classe C', link: 'berline.html', img: 'https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg' },
+            { title: 'Audi A4', link: 'berline.html', img: 'https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg' },
+            { title: 'Lexus ES', link: 'berline.html', img: 'https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg' }
+          ],
+          'suv': [
+            { title: 'Audi Q5', link: 'suv.html', img: 'https://images.pexels.com/photos/919073/pexels-photo-919073.jpeg' },
+            { title: 'BMW X3', link: 'suv.html', img: 'https://images.pexels.com/photos/919073/pexels-photo-919073.jpeg' },
+            { title: 'Range Rover', link: 'suv.html', img: 'https://images.pexels.com/photos/116675/pexels-photo-116675.jpeg' },
+            { title: 'Toyota RAV4', link: 'suv.html', img: 'https://images.pexels.com/photos/919073/pexels-photo-919073.jpeg' }
+          ],
+          'pickup': [
+            { title: 'Ford Ranger', link: 'pickup.html', img: 'https://images.pexels.com/photos/1335077/pexels-photo-1335077.jpeg' },
+            { title: 'Toyota Hilux', link: 'pickup.html', img: 'https://images.pexels.com/photos/1149831/pexels-photo-1149831.jpeg' },
+            { title: 'Nissan Navara', link: 'pickup.html', img: 'https://images.pexels.com/photos/1335077/pexels-photo-1335077.jpeg' }
+          ],
+          'camions': [
+            { title: 'Iveco Daily', link: 'camions.html', img: 'https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg' },
+            { title: 'Mercedes Atego', link: 'camions.html', img: 'https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg' },
+            { title: 'Volvo FH', link: 'camions.html', img: 'https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg' }
+          ],
+          'motos': [
+            { title: 'Yamaha R1', link: 'motos.html', img: 'https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg' },
+            { title: 'Honda CBR', link: 'motos.html', img: 'https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg' },
+            { title: 'Ducati Panigale', link: 'motos.html', img: 'https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg' }
+          ],
+          'bus': [
+            { title: 'Mercedes Sprinter', link: 'bus.html', img: 'https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg' },
+            { title: 'Iveco Crossway', link: 'bus.html', img: 'https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg' },
+            { title: 'Volvo 9700', link: 'bus.html', img: 'https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg' }
+          ]
+        };
+        const items = categoryData[key] || [];
+        megaMenuMain.innerHTML = items.map(it => `
+          <a href="${it.link}" class="mega-card">
+            <img src="${it.img}" alt="${it.title}" class="mega-card-image">
+            <div class="mega-card-title">${it.title}</div>
+          </a>
+        `).join('');
+      }
+
+      const megaLinks = document.querySelectorAll('.mega-menu-sidebar a[data-tab]');
+      megaLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const key = link.dataset.tab;
+          megaLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+          renderMegaCategory(key);
+        });
+      });
+
+      vehiculesBtn.addEventListener('mouseenter', () => {
+        megaMenu.style.display = 'block';
+        renderMegaCategory('all');
+      });
+
+      megaMenu.addEventListener('mouseleave', () => {
+        megaMenu.style.display = 'none';
+      });
+
+      // Mobile Mega Menu
+      const mobileMegaSidebar = document.getElementById('mobileMegaSidebar');
+      const mobileMegaContent = document.getElementById('mobileMegaContent');
+
+      function renderMobileMegaCategory(key) {
+        const categoryData = {
+          'all': [
+            { title: 'BMW Série 3', link: 'berline.html' },
+            { title: 'Audi Q5', link: 'suv.html' },
+            { title: 'Ford Ranger', link: 'pickup.html' },
+            { title: 'Yamaha R1', link: 'motos.html' },
+            { title: 'Mercedes Sprinter', link: 'bus.html' },
+            { title: 'Iveco Daily', link: 'camions.html' },
+            { title: 'Toyota Hilux', link: 'pickup.html' },
+            { title: 'Range Rover', link: 'suv.html' },
+            { title: 'Honda CBR', link: 'motos.html' },
+            { title: 'Iveco Crossway', link: 'bus.html' }
+          ],
+          'berlines': [
+            { title: 'BMW Série 3', link: 'berline.html' },
+            { title: 'Mercedes Classe C', link: 'berline.html' },
+            { title: 'Audi A4', link: 'berline.html' },
+            { title: 'Lexus ES', link: 'berline.html' }
+          ],
+          'suv': [
+            { title: 'Audi Q5', link: 'suv.html' },
+            { title: 'BMW X3', link: 'suv.html' },
+            { title: 'Range Rover', link: 'suv.html' },
+            { title: 'Toyota RAV4', link: 'suv.html' }
+          ],
+          'pickup': [
+            { title: 'Ford Ranger', link: 'pickup.html' },
+            { title: 'Toyota Hilux', link: 'pickup.html' },
+            { title: 'Nissan Navara', link: 'pickup.html' }
+          ],
+          'camions': [
+            { title: 'Iveco Daily', link: 'camions.html' },
+            { title: 'Mercedes Atego', link: 'camions.html' },
+            { title: 'Volvo FH', link: 'camions.html' }
+          ],
+          'motos': [
+            { title: 'Yamaha R1', link: 'motos.html' },
+            { title: 'Honda CBR', link: 'motos.html' },
+            { title: 'Ducati Panigale', link: 'motos.html' }
+          ],
+          'bus': [
+            { title: 'Mercedes Sprinter', link: 'bus.html' },
+            { title: 'Iveco Crossway', link: 'bus.html' },
+            { title: 'Volvo 9700', link: 'bus.html' }
+          ]
+        };
+        const items = categoryData[key] || [];
+        mobileMegaContent.innerHTML = items.map(it => `
+          <a href="${it.link}" class="mobile-card">${it.title}</a>
+        `).join('');
+      }
+
+      const mobileMegaLinks = mobileMegaSidebar.querySelectorAll('a[data-tab]');
+      mobileMegaLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const key = link.dataset.tab;
+          mobileMegaLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+          renderMobileMegaCategory(key);
+        });
+      });
+
+      renderMobileMegaCategory('all');
+    });
+  </script>
+</body>
+</html>
